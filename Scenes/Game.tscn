@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://bytov7ekpvcx1"]
+
+[ext_resource type="Script" uid="uid://cmg23vufpsuwb" path="res://Scripts/game.gd" id="1_iukft"]
+[ext_resource type="Texture2D" uid="uid://x2u2xdl3dxgo" path="res://Aseprite_Art/mad_scientist.png" id="3_b2bpf"]
+[ext_resource type="Texture2D" uid="uid://bkef8sqef0cib" path="res://table.png" id="4_7lihs"]
+[ext_resource type="Texture2D" uid="uid://6xec5nc7p1fj" path="res://Aseprite_Art/btn_pressed.png" id="4_b2bpf"]
+[ext_resource type="Texture2D" uid="uid://da3nq6ixxaoo3" path="res://Aseprite_Art/potion_green_empty.png" id="4_fgofq"]
+[ext_resource type="Texture2D" uid="uid://scji6iip3du5" path="res://Aseprite_Art/btn_nt_pressed.png" id="4_kldst"]
+
+[node name="Control" type="Control" unique_id=554095871]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_iukft")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2128571888]
+follow_viewport_enabled = true
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1169866948]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.1598585, 0.16358566, 0.26259196, 1)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer" unique_id=165167364]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -461.0
+offset_top = 328.0
+offset_right = -292.0
+offset_bottom = 374.0
+grow_horizontal = 0
+text = "Potions Made: "
+fit_content = true
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer" unique_id=1548158325]
+position = Vector2(574, 504)
+texture = ExtResource("3_b2bpf")
+
+[node name="Sprite2D2" type="Sprite2D" parent="CanvasLayer" unique_id=1483625631]
+position = Vector2(574, 537)
+texture = ExtResource("4_7lihs")
+
+[node name="Sprite2D3" type="Sprite2D" parent="CanvasLayer" unique_id=721425171]
+position = Vector2(574, 537)
+texture = ExtResource("4_7lihs")
+
+[node name="Sprite2D4" type="Sprite2D" parent="CanvasLayer" unique_id=465791815]
+position = Vector2(574, 531)
+texture = ExtResource("4_fgofq")
+
+[node name="Camera2D" type="Camera2D" parent="CanvasLayer" unique_id=397103942]
+position = Vector2(576, 487)
+zoom = Vector2(2, 2)
+
+[node name="TextureButton" type="TextureButton" parent="CanvasLayer" unique_id=1326260592]
+offset_left = 510.0
+offset_top = 591.0
+offset_right = 556.0
+offset_bottom = 631.0
+scale = Vector2(3, 3)
+texture_normal = ExtResource("4_kldst")
+texture_pressed = ExtResource("4_b2bpf")
+
+[connection signal="button_up" from="CanvasLayer/TextureButton" to="." method="_on_texture_button_button_up"]

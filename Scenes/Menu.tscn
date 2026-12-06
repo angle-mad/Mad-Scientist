@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://casvg5v8y5c7i"]
+
+[ext_resource type="Script" uid="uid://ncqsa3thmna0" path="res://Scripts/menu.gd" id="1_3kf3n"]
+
+[node name="Control" type="Control" unique_id=1310087003]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3kf3n")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1705455393]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1284065670]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.16390604, 0.15952128, 0.1911299, 1)
+
+[node name="CanvasModulate" type="CanvasModulate" parent="CanvasLayer/ColorRect" unique_id=1007291997]
+color = Color(1, 1, 1, 0.80784315)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=211647339]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=1428559410]
+layout_mode = 2
+theme_override_font_sizes/font_size = 100
+text = "Mad Scientist"
+
+[node name="Button2" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=674473738]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Start"
+
+[node name="Button" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=91776824]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Exit"
+
+[connection signal="button_up" from="CanvasLayer/VBoxContainer/Button2" to="." method="_on_button_2_button_up"]
+[connection signal="button_up" from="CanvasLayer/VBoxContainer/Button" to="." method="_on_button_button_up"]
