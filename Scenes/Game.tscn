@@ -1,16 +1,52 @@
 [gd_scene format=3 uid="uid://bytov7ekpvcx1"]
 
 [ext_resource type="Script" uid="uid://cmg23vufpsuwb" path="res://Scripts/game.gd" id="1_iukft"]
-[ext_resource type="Texture2D" uid="uid://dhqym3jgjij54" path="res://icon.svg" id="2_gl6un"]
 [ext_resource type="Texture2D" uid="uid://x2u2xdl3dxgo" path="res://Aseprite_Art/mad_scientist.png" id="3_b2bpf"]
 [ext_resource type="Texture2D" uid="uid://bkef8sqef0cib" path="res://table.png" id="4_7lihs"]
 [ext_resource type="Texture2D" uid="uid://6xec5nc7p1fj" path="res://Aseprite_Art/btn_pressed.png" id="4_b2bpf"]
 [ext_resource type="Texture2D" uid="uid://da3nq6ixxaoo3" path="res://Aseprite_Art/potion_green_empty.png" id="4_fgofq"]
 [ext_resource type="Texture2D" uid="uid://scji6iip3du5" path="res://Aseprite_Art/btn_nt_pressed.png" id="4_kldst"]
 
+[sub_resource type="Animation" id="Animation_2irst"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/cant_purchase:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_bf53h"]
+resource_name = "turn_invisble"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/cant_purchase:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_71axn"]
+_data = {
+&"RESET": SubResource("Animation_2irst"),
+&"turn_invisble": SubResource("Animation_bf53h")
+}
+
 [sub_resource type="Animation" id="Animation_7lihs"]
 resource_name = "Make Potion"
-length = 0.39999999999999997
+length = 0.4
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -98,14 +134,21 @@ scale = Vector2(3, 3)
 texture_normal = ExtResource("4_kldst")
 texture_pressed = ExtResource("4_b2bpf")
 
-[node name="Click_Upgrade" type="TextureButton" parent="." unique_id=211901608]
+[node name="Click_Upgrade" type="MenuButton" parent="." unique_id=908172207]
 layout_mode = 0
-offset_left = 373.0
-offset_top = 410.0
-offset_right = 501.0
-offset_bottom = 538.0
+offset_left = 329.0
+offset_top = 398.0
+offset_right = 622.0
+offset_bottom = 526.0
 scale = Vector2(0.4, 0.4)
-texture_normal = ExtResource("2_gl6un")
+theme_override_font_sizes/font_size = 64
+text = "The Shop"
+flat = false
+item_count = 2
+popup/item_0/text = "Upgrade By 1(10 potions)"
+popup/item_0/id = 0
+popup/item_1/text = "Upgrade By 5(50 potions)"
+popup/item_1/id = 1
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2128571888]
 follow_viewport_enabled = true
@@ -119,21 +162,55 @@ offset_top = 326.0
 offset_right = -695.0
 offset_bottom = 372.0
 grow_horizontal = 0
-text = "Potions Made: "
+text = "Potions Made: 0"
 fit_content = true
+
+[node name="Upgrade_Lvls" type="RichTextLabel" parent="CanvasLayer" unique_id=1965714007]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -371.0
+offset_top = 327.0
+offset_right = -288.0
+offset_bottom = 396.0
+grow_horizontal = 0
+text = "Upgrades: 
+Multiplier
+ x1"
+fit_content = true
+
+[node name="cant_purchase" type="RichTextLabel" parent="CanvasLayer" unique_id=1874014544]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 289.0
+offset_top = -47.0
+offset_right = 458.0
+offset_bottom = -1.0
+grow_vertical = 0
+theme_override_colors/default_color = Color(0.89979166, 0.25030932, 0.41140202, 1)
+text = "Not Enough Potions To Purchase Item"
+fit_content = true
+
+[node name="cant_purch_anim" type="AnimationPlayer" parent="CanvasLayer/cant_purchase" unique_id=740902599]
+root_node = NodePath("../../..")
+libraries/ = SubResource("AnimationLibrary_71axn")
 
 [node name="Scientist+Table" type="Node" parent="CanvasLayer" unique_id=691716964]
 
 [node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Scientist+Table" unique_id=1548158325]
-position = Vector2(574, 504)
+position = Vector2(574, 463.17)
+scale = Vector2(2, 2)
 texture = ExtResource("3_b2bpf")
 
 [node name="Sprite2D2" type="Sprite2D" parent="CanvasLayer/Scientist+Table" unique_id=1483625631]
 position = Vector2(574, 537)
+scale = Vector2(2, 2)
 texture = ExtResource("4_7lihs")
 
 [node name="Sprite2D4" type="Sprite2D" parent="CanvasLayer/Scientist+Table" unique_id=465791815]
-position = Vector2(574, 531)
+position = Vector2(574, 501.535)
+scale = Vector2(4, 4)
 texture = ExtResource("4_fgofq")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/Scientist+Table/Sprite2D4" unique_id=747273007]
@@ -146,4 +223,3 @@ zoom = Vector2(2, 2)
 [connection signal="button_up" from="TextureButton" to="." method="_on_texture_button_button_up"]
 [connection signal="mouse_entered" from="TextureButton" to="." method="_on_texture_button_mouse_entered"]
 [connection signal="mouse_exited" from="TextureButton" to="." method="_on_texture_button_mouse_exited"]
-[connection signal="button_up" from="Click_Upgrade" to="." method="_on_click_upgrade_button_up"]
