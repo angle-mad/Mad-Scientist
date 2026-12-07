@@ -1,14 +1,73 @@
 [gd_scene format=3 uid="uid://bytov7ekpvcx1"]
 
 [ext_resource type="Script" uid="uid://cmg23vufpsuwb" path="res://Scripts/game.gd" id="1_iukft"]
+[ext_resource type="Texture2D" uid="uid://dhqym3jgjij54" path="res://icon.svg" id="2_gl6un"]
 [ext_resource type="Texture2D" uid="uid://x2u2xdl3dxgo" path="res://Aseprite_Art/mad_scientist.png" id="3_b2bpf"]
 [ext_resource type="Texture2D" uid="uid://bkef8sqef0cib" path="res://table.png" id="4_7lihs"]
 [ext_resource type="Texture2D" uid="uid://6xec5nc7p1fj" path="res://Aseprite_Art/btn_pressed.png" id="4_b2bpf"]
 [ext_resource type="Texture2D" uid="uid://da3nq6ixxaoo3" path="res://Aseprite_Art/potion_green_empty.png" id="4_fgofq"]
 [ext_resource type="Texture2D" uid="uid://scji6iip3du5" path="res://Aseprite_Art/btn_nt_pressed.png" id="4_kldst"]
 
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_pb0pp"]
-light_mode = 1
+[sub_resource type="Animation" id="Animation_7lihs"]
+resource_name = "Make Potion"
+length = 0.39999999999999997
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.3490658503988659, 0.0, -0.3490658503988659, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:flip_h")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
+}
+
+[sub_resource type="Animation" id="Animation_fgofq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:flip_h")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2irst"]
+_data = {
+&"Make Potion": SubResource("Animation_7lihs"),
+&"RESET": SubResource("Animation_fgofq")
+}
 
 [node name="Control" type="Control" unique_id=554095871]
 layout_mode = 3
@@ -20,8 +79,6 @@ grow_vertical = 2
 script = ExtResource("1_iukft")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1169866948]
-light_mask = 0
-material = SubResource("CanvasItemMaterial_pb0pp")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -31,6 +88,7 @@ grow_vertical = 2
 color = Color(0.10328119, 0.15373713, 0.33903322, 1)
 
 [node name="TextureButton" type="TextureButton" parent="." unique_id=1326260592]
+self_modulate = Color(0.59608823, 0.59608823, 0.59608823, 1)
 layout_mode = 0
 offset_left = 510.0
 offset_top = 591.0
@@ -40,8 +98,14 @@ scale = Vector2(3, 3)
 texture_normal = ExtResource("4_kldst")
 texture_pressed = ExtResource("4_b2bpf")
 
-[node name="CanvasModulate" type="CanvasModulate" parent="TextureButton" unique_id=43517906]
-color = Color(0.5951543, 0.5951542, 0.5951543, 1)
+[node name="Click_Upgrade" type="TextureButton" parent="." unique_id=211901608]
+layout_mode = 0
+offset_left = 373.0
+offset_top = 410.0
+offset_right = 501.0
+offset_bottom = 538.0
+scale = Vector2(0.4, 0.4)
+texture_normal = ExtResource("2_gl6un")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2128571888]
 follow_viewport_enabled = true
@@ -58,26 +122,28 @@ grow_horizontal = 0
 text = "Potions Made: "
 fit_content = true
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer" unique_id=1548158325]
+[node name="Scientist+Table" type="Node" parent="CanvasLayer" unique_id=691716964]
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Scientist+Table" unique_id=1548158325]
 position = Vector2(574, 504)
 texture = ExtResource("3_b2bpf")
 
-[node name="Sprite2D2" type="Sprite2D" parent="CanvasLayer" unique_id=1483625631]
+[node name="Sprite2D2" type="Sprite2D" parent="CanvasLayer/Scientist+Table" unique_id=1483625631]
 position = Vector2(574, 537)
 texture = ExtResource("4_7lihs")
 
-[node name="Sprite2D3" type="Sprite2D" parent="CanvasLayer" unique_id=721425171]
-position = Vector2(574, 537)
-texture = ExtResource("4_7lihs")
-
-[node name="Sprite2D4" type="Sprite2D" parent="CanvasLayer" unique_id=465791815]
+[node name="Sprite2D4" type="Sprite2D" parent="CanvasLayer/Scientist+Table" unique_id=465791815]
 position = Vector2(574, 531)
 texture = ExtResource("4_fgofq")
 
-[node name="Camera2D" type="Camera2D" parent="CanvasLayer" unique_id=397103942]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/Scientist+Table/Sprite2D4" unique_id=747273007]
+libraries/ = SubResource("AnimationLibrary_2irst")
+
+[node name="Camera2D" type="Camera2D" parent="CanvasLayer/Scientist+Table" unique_id=397103942]
 position = Vector2(576, 487)
 zoom = Vector2(2, 2)
 
 [connection signal="button_up" from="TextureButton" to="." method="_on_texture_button_button_up"]
 [connection signal="mouse_entered" from="TextureButton" to="." method="_on_texture_button_mouse_entered"]
 [connection signal="mouse_exited" from="TextureButton" to="." method="_on_texture_button_mouse_exited"]
+[connection signal="button_up" from="Click_Upgrade" to="." method="_on_click_upgrade_button_up"]
